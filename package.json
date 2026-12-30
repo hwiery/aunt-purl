@@ -1,0 +1,1 @@
+{"name":"aunt-purl","version":"1.0.0","description":"A personal agent who knits your promises into one ugly sweater that can never be unravelled.","type":"module","license":"MIT","scripts":{"start":"node server.mjs","test":"node --test \"test/*.test.mjs\"","tick":"node tick.mjs"},"engines":{"node":">=20"}}

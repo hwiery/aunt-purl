@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>~*~ AUNT PURL ~*~ your promises, in wool, forever</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.45 "Comic Sans MS","Comic Neue","Chalkboard SE",cursive;color:#1b2a6b;background-color:#0a7a2f;background-image:repeating-linear-gradient(45deg,#c4122f 0 26px,#fff6e0 26px 34px,#0a7a2f 34px 60px,#fff6e0 60px 68px)}
+header{background:#ff2e93;border-bottom:8px dashed #f7dc8a;text-align:center;padding:14px 8px 10px}
+h1{margin:0;font-size:clamp(38px,9vw,92px);line-height:1;color:#19d219;text-shadow:3px 3px 0 #7b2ff7,6px 6px 0 #ff7a00,9px 9px 0 #1b2a6b;transform:rotate(-2deg)}
+header p{margin:16px auto 0;background:#f7dc8a;display:inline-block;padding:3px 14px;border:3px solid #1b2a6b}
+.lights{display:flex;justify-content:space-around;height:30px;background:#1b2a6b;overflow:hidden}
+.lights i{width:16px;height:24px;border-radius:50% 50% 50% 50%/35% 35% 65% 65%;background:var(--c);animation:bl 1.4s infinite alternate;animation-delay:var(--d)}
+@keyframes bl{from{opacity:.35}to{opacity:1;box-shadow:0 0 14px 4px var(--c)}}
+.tick{background:#1b2a6b;color:#f7dc8a;overflow:hidden;white-space:nowrap}.tick span{display:inline-block;padding:5px 0 5px 100%;animation:mq 36s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:22px;max-width:1240px;margin:22px auto;padding:0 14px;align-items:start}
+.box{background:#fff6e0;border:8px ridge #d1a700;padding:14px}
+.box h2{margin:0 0 8px;font-size:26px;color:#c4122f}
+#stage{text-align:center;overflow:hidden}canvas{max-width:100%;height:auto;display:block;margin:0 auto}
+#len{font-weight:bold;color:#7b2ff7;margin:8px 0 0}
+#talk{position:sticky;top:12px}
+.aunt{display:flex;gap:12px;align-items:center}.aunt svg{width:112px;flex:none}
+#say{background:#fff;border:4px solid #ff2e93;border-radius:22px;padding:10px 14px;min-height:74px;flex:1;overflow-wrap:anywhere}
+#say.busy{animation:kn .5s infinite alternate}@keyframes kn{to{transform:rotate(1.2deg)}}
+form{margin-top:12px}textarea{width:100%;font:inherit;border:4px inset #19d219;padding:8px;background:#ffffe8;color:#1b2a6b;height:84px;resize:vertical}
+button{font:inherit;cursor:pointer;background:#c4122f;color:#fff;border:5px outset #ff7a00;padding:6px 14px}button:active{border-style:inset}button:disabled{opacity:.55}button:focus-visible,textarea:focus-visible,li:focus-visible{outline:4px dotted #7b2ff7;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.row small{margin-left:auto}
+.try button{background:#00a7a0;font-size:14px;padding:3px 9px;border-width:4px;text-align:left}
+#list{list-style:none;margin:12px 0 0;padding:0;max-height:300px;overflow:auto}#list li{border-top:3px dotted #c77dba;padding:5px 2px;overflow-wrap:anywhere}#list b{display:inline-block;min-width:76px;color:#fff;background:#8a5a2b;text-align:center;font-size:13px;margin-right:6px}#list .kept b{background:#0a7a2f}#list .broken b{background:#111}#list .open b{background:#c4122f}
+footer{background:#1b2a6b;color:#fff6e0;text-align:center;padding:16px}footer a{color:#f7dc8a}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#talk{position:static;order:-1}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.tick span{padding-left:12px;white-space:normal}}
+</style></head><body>
+<div class="lights" aria-hidden="true"></div>
+<header><h1>AUNT PURL</h1><p>Tell her what you promise. She knits it. <b>It never comes out.</b></p></header>
+<div class="tick"><span>*~* KEEP A PROMISE AND THE ROW GETS FAIRY LIGHTS *~* BREAK ONE AND IT GETS HOLES AND A SKULL *~* MISS THE DAY AND SHE DROPS THE STITCHES HERSELF, WHILE YOU SLEEP *~* NO REFUNDS *~* NO UNRAVELLING *~*</span></div>
+<main>
+<section class="box" id="stage" aria-label="Your sweater"><h2 id="whose">Your sweater</h2><canvas id="c" width="760" height="600" role="img" aria-label="Your sweater so far"></canvas><p id="len"></p></section>
+<section class="box" id="talk"><div class="aunt">
+<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M10 130Q14 88 60 86Q106 88 110 130Z" fill="#7b2ff7"/><path d="M30 130l8-34 9 34zM74 130l9-34 8 34z" fill="#19d219"/><circle cx="60" cy="24" r="19" fill="#d9d9e6"/><circle cx="60" cy="54" r="36" fill="#d9d9e6"/><ellipse cx="60" cy="60" rx="28" ry="30" fill="#ffd9b8"/><circle cx="43" cy="69" r="7" fill="#ff8fa0"/><circle cx="77" cy="69" r="7" fill="#ff8fa0"/><g fill="#fff" fill-opacity=".7" stroke="#c4122f" stroke-width="3.500"><circle cx="48" cy="57" r="11"/><circle cx="73" cy="57" r="11"/><path d="M59 57h3" /></g><circle cx="49" cy="58" r="3"/><circle cx="72" cy="58" r="3"/><path d="M50 78q10 9 21 0" fill="none" stroke="#c4122f" stroke-width="4" stroke-linecap="round"/><path d="M42 12L96 40M90 6L40 36" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"/><circle cx="96" cy="40" r="5" fill="#19d219"/><circle cx="90" cy="6" r="5" fill="#19d219"/></svg>
+<div id="say" aria-live="polite">Sit down, dear. What have you been promising people?</div></div>
+<form id="f"><label for="t">Talk to your aunt</label><textarea id="t" maxlength="400" required placeholder="I'll call Dad back by Friday. Really."></textarea>
+<div class="row"><button id="go">CONFESS</button><button type="button" id="mus" aria-pressed="false">JINGLE: OFF</button><small id="left"></small></div></form>
+<div class="row try"><button type="button">I'll finally book the dentist by Wednesday</button><button type="button">I did it! I kept my promise</button><button type="button">Please unravel the last row, I beg you</button></div>
+<ul id="list" aria-label="Rows so far"></ul></section></main>
+<footer>Knitted on a <a href="https://fly.io/sprites">Fly.io Sprite</a>. She thinks through a Sprites connector, so there is no key in her handbag. Your sweater belongs to this browser. She borrows a free AI model that may keep notes, so do not tell her secrets.</footer>
+<script>
+const $=q=>document.querySelector(q),c=$('#c'),g=c.getContext('2d');let wool,sw,fresh=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('.lights').innerHTML=Array.from({length:26},(_,i)=>`<i style="--c:${['#ff2e93','#19d219','#f7dc8a','#ff7a00','#00c8ff'][i%5]};--d:${(i%7)*.2}s"></i>`).join('');
+const S=8,H=7,BR=11,NECK=14; // stitch size, rows per band
+function st(x,y,col){g.fillStyle=col;g.beginPath();g.moveTo(x,y);g.lineTo(x+S/2,y+H*.62);g.lineTo(x+S/2,y+H*1.45);g.lineTo(x,y+H*.83);g.closePath();g.fill();g.beginPath();g.moveTo(x+S,y);g.lineTo(x+S/2,y+H*.62);g.lineTo(x+S/2,y+H*1.45);g.lineTo(x+S,y+H*.83);g.closePath();g.fill();g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=.8;g.stroke()}
+function draw(ph=0){const bs=sw.bands,Y=wool.yarns,col=y=>Y[y]||'#fff',rows=NECK+Math.max(4,bs.length)*BR+7,W=60,sl=17,tot=W+sl*2;c.width=tot*S+16;c.height=rows*H+70;g.clearRect(0,0,c.width,c.height);const ox=8+sl*S,oy=34;
+ const rib=(r)=>r%2?'#c4122f':'#19d219';
+ for(let r=0;r<rows;r++){const cuff=r>=rows-7;let b=null,k=-1;if(r>=NECK&&!cuff){k=Math.floor((r-NECK)/BR);b=bs[k]}
+  const inb=(r-NECK)%BR,mot=b&&(b.status=='broken'?wool.motifs.skull:wool.motifs[b.motif]);const slope=Math.max(0,9-r),nw=r<8?Math.round(11-r*.6):0;
+  for(let x=slope;x<W-slope;x++){if(Math.abs(x-W/2+.5)<nw)continue;let q;
+   if(cuff)q=x%4<2?'#c4122f':'#19d219';else if(r<NECK)q=(x+r)%6<3?'#ff2e93':'#00a7a0';else if(!b)q=(x>>1)%2^(r>>1)%2?'#fff6e0':'#efe3c4';
+   else{const dead=b.status=='broken',f=dead?'#fff6e0':col(b.yarn),bg=dead?'#4a2a5e':col(b.background),mx=x%12;const on=inb>0&&inb<10&&mx<11&&mot[inb-1][mx]=='#';if(b.status=='open')q=inb==0||inb==10?(x%2?f:bg):on?f:((x+inb)%2?bg:'#fff6e0');else q=inb==0||inb==10?(x%2?f:bg):on?f:bg;
+    if(b.status=='broken'){const h=(x*7+inb*13+b.id*31)%23;if(h<2){g.fillStyle='#1a0a12';g.fillRect(ox+x*S-1,oy+r*H,S+2,H+3);continue}}}
+   st(ox+x*S,oy+r*H,q)}
+  // sleeves: end before the hem
+  const sr=r-4;if(sr>=0&&sr<Math.min(rows-14,58)){const off=Math.min(sl-1,Math.round(3+sr*.45)),wd=12;const end=sr>=Math.min(rows-14,58)-6;for(let i=0;i<wd;i++){const q=end?(i%2?'#c4122f':'#19d219'):((sr/4|0)%3==0?'#d1a700':(sr/4|0)%3==1?'#7b2ff7':'#ff7a00');const L=-off+i-0;if(L<slope)st(ox+L*S,oy+r*H,q);const R=W+off-i-1;if(R>=W-slope)st(ox+R*S,oy+r*H,q)}}
+ }
+ bs.forEach((b,k)=>{const y=oy+(NECK+k*BR)*H;if(b.status=='kept')for(let i=0;i<10;i++){const x=ox+(3+i*6)*S,on=(i+Math.floor(ph*3)+k)%3;g.fillStyle=['#ffff4d','#00e5ff','#ff4db8'][(i+k)%3];g.globalAlpha=on?1:.4;g.beginPath();g.arc(x,y+3,5.5,0,7);g.fill();g.globalAlpha=1;g.strokeStyle='#1b2a6b';g.lineWidth=1.5;g.stroke()}
+  if(b.status=='broken'){g.strokeStyle=col(b.yarn);g.lineWidth=4;g.lineCap='round';g.beginPath();const x=ox+((b.id*17)%44+8)*S;g.moveTo(x,y+60);g.bezierCurveTo(x+30,y+96+Math.sin(ph)*6,x-34,y+104,x+8+Math.sin(ph)*8,y+132);g.stroke()}
+  if(b.status=='open'){g.strokeStyle='#ff7a00';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(ox+W*S-70,y+72);g.lineTo(ox+W*S+44,y+18);g.stroke();g.fillStyle='#19d219';g.beginPath();g.arc(ox+W*S+44,y+18,8,0,7);g.fill()}});
+ for(const [x,h] of [[W/2-9,'#ff7a00'],[W/2+9,'#ff2e93']]){g.fillStyle=h;for(let a=0;a<18;a++){g.beginPath();g.arc(ox+x*S+Math.cos(a)*9,oy+64+Math.sin(a*1.7)*9,5,0,7);g.fill()}}
+}
+function show(){const n=sw.bands.length,b=sw.bands.filter(x=>x.status=='broken').length,k=sw.bands.filter(x=>x.status=='kept').length;$('#whose').textContent=(sw.name?sw.name+"'s":'Your')+' sweater';$('#len').textContent=n?`${62+n*9} cm long. ${k} kept, ${b} broken, ${n-k-b} other.`:'A blank belly. That will not last.';$('#left').textContent=sw.turnsLeft+' messages left';
+ $('#list').replaceChildren(...sw.bands.slice().reverse().map(x=>{const l=document.createElement('li'),t=document.createElement('b');l.className=x.status;t.textContent={open:'KNITTING',kept:'KEPT',broken:'BROKEN',keepsake:'KEEPSAKE'}[x.status];l.append(t,x.what+(x.due?` (by ${x.due})`:''));return l}));
+ c.setAttribute('aria-label',`Your sweater, ${n} rows: ${k} kept, ${b} broken`);draw()}
+async function start(){wool=await(await fetch('api/wool')).json();sw=await(await fetch('api/sweater')).json();const last=sw.chat.at(-1);if(last?.role=='assistant')$('#say').textContent=last.content;show();if(!calm){let l=0;requestAnimationFrame(function a(t){if(t-l>330&&!document.hidden){l=t;draw(t/1000)}requestAnimationFrame(a)})}}
+$('#f').onsubmit=async e=>{e.preventDefault();const said=$('#t').value.trim();if(!said)return;$('#go').disabled=true;$('#say').className='busy';$('#say').textContent='*click click click*';try{const r=await(await fetch('api/talk',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({said})})).json();if(r.error)$('#say').textContent=r.error;else{$('#t').value='';$('#say').textContent=r.reply;sw=r.sweater;show()}}catch{$('#say').textContent='The line went dead. Try again, dear.'}$('#say').className='';$('#go').disabled=false};
+document.querySelectorAll('.try button').forEach(b=>b.onclick=()=>{$('#t').value=b.textContent;$('#t').focus()});
+let au,tm;$('#mus').onclick=()=>{const on=$('#mus').getAttribute('aria-pressed')!='true';$('#mus').setAttribute('aria-pressed',on);$('#mus').textContent='JINGLE: '+(on?'ON (SORRY)':'OFF');clearInterval(tm);if(!on)return;au??=new AudioContext();au.resume();const N=[0,4,7,4,9,7,4,2,0,4,7,12,11,7,9,-1,5,9,12,9,7,4,2,-1,7,5,4,2,0,-1,0,-1];let i=0;tm=setInterval(()=>{const n=N[i++%N.length];if(n<0)return;for(const[m,v]of[[1,.05],[2.01,.025]]){const o=au.createOscillator(),q=au.createGain();o.type='square';o.frequency.value=523.25*2**(n/12)*m;q.gain.setValueAtTime(v,au.currentTime);q.gain.exponentialRampToValueAtTime(.0005,au.currentTime+.22);o.connect(q).connect(au.destination);o.start();o.stop(au.currentTime+.24)}},210)};
+start();
+</script></body></html>
